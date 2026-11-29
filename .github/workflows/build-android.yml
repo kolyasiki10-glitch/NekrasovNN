@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'NekrasovNN-Android-Source-v1.2.1.zip'
+      - 'NekrasovNN-Android-Source-v1.2.1*.zip'
       - '.github/workflows/build-android.yml'
 
 permissions:
@@ -17,16 +17,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify source archive
+      - name: Locate and verify source archive
+        id: source
+        shell: bash
         run: |
-          test -f NekrasovNN-Android-Source-v1.2.1.zip || {
-            echo "::error::Upload NekrasovNN-Android-Source-v1.2.1.zip to the repository root first."
+          shopt -s nullglob
+          files=(NekrasovNN-Android-Source-v1.2.1*.zip)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::Android source ZIP not found in repository root."
             exit 1
-          }
+          fi
+          echo "archive=${files[0]}" >> "$GITHUB_OUTPUT"
 
       - name: Extract Android project
         run: |
-          unzip -q NekrasovNN-Android-Source-v1.2.1.zip
+          unzip -q "${{ steps.source.outputs.archive }}"
           test -f NekrasovNN/settings.gradle.kts
           test -f NekrasovNN/app/build.gradle.kts
 
