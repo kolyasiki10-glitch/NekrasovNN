@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           shopt -s nullglob
-          files=(NekrasovNN-Android-Source-v1.2.1*.zip)
+          files=(NekrasovNN-Android-Source-v1.2.3-design-update.zip)
           if [ "${#files[@]}" -eq 0 ]; then
             echo "::error::Android source ZIP not found in repository root."
             exit 1
@@ -56,8 +56,8 @@ jobs:
           from pathlib import Path
           p = Path("NekrasovNN/app/build.gradle.kts")
           s = p.read_text()
-          s = s.replace('versionCode = 4', 'versionCode = 5')
-          s = s.replace('versionName = "1.2.1"', 'versionName = "1.2.2"')
+          s = s.replace('versionCode = 5', 'versionCode = 6')
+          s = s.replace('versionName = "1.2.2"', 'versionName = "1.2.3"')
           marker = '    buildFeatures { compose = true }'
           signing = '''    signingConfigs {
                   create("release") {
